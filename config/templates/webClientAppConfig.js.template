@@ -125,9 +125,6 @@ try {
   // Base url for Data Management API
   window.__env.basePath = 'management';
 
-  // Processing Engine URL
-  window.__env.targetUrlToProcessingEngine = '${CONFIG_PROCESSING_ENGINE_API_URL}';
-
   // Processes API
   window.__env.targetUrlToProcessesApi = '${CONFIG_PROCESSES_API_URL}';
 
