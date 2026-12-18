@@ -5,7 +5,7 @@ networks:
 
 services:
   kommonitor-client:
-    image: 'kommonitor/web-client:5.1.8'
+    image: 'kommonitor/web-client:5.2.1'
     container_name: kommonitor-client
     restart: unless-stopped
     volumes:
@@ -65,6 +65,7 @@ services:
       - SPRINGDOC_SWAGGERUI_CONFIGURL=${KOMMONITOR_IMPORTER_BASEPATH}/v3/api-docs/swagger-config
       - SPRINGDOC_SWAGGERUI_URL=${KOMMONITOR_IMPORTER_BASEPATH}/v3/api-docs
       - JAVA_TOOL_OPTIONS="-XX:-UseBASE64Intrinsics"
+      - LOGGING_LEVEL_ORG_N52_KOMMONITOR=DEBUG
     env_file:
       - ../../config/importer.env
       - ../../config/keycloak.env
@@ -89,7 +90,7 @@ services:
       - ../../config/db.env
 
   kommonitor-data-management:
-    image: kommonitor/data-management:5.2.7
+    image: kommonitor/data-management:5.3.0-SNAPSHOT
     container_name: kommonitor-data-management
     restart: unless-stopped
     depends_on:
